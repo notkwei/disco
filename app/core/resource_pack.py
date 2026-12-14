@@ -1,4 +1,5 @@
 from enum import Enum
+from pathlib import Path
 
 import app.core.tasklist
 from app.utils import PackMeta
@@ -40,7 +41,36 @@ class ResourcePack:
 				 )
 			 }
 		)
-		tasklist.append()
+		tasklist.append(
+			{"description": "Build Folder Structure",
+			 "task":
+			 	partial(
+					app.utils.build_folder_structure([
+						Path(f"{self.rp_path}/assets/{self.meta.namespace}/sounds/records"),
+					 	Path(f"{self.rp_path}/assets/{self.meta.namespace}/models/item"),
+					 	Path(f"{self.rp_path}/assets/{self.meta.namespace}/textures/item")
+					])
+				)
+			 }
+		)
+
+		custom_model_data: dict = \
+			{"model": {
+				"type": "select",
+				"property": "custom_model_data",
+				"fallback": {
+					"type": "model",
+					"model": "item/music_disc_wait"
+				},
+				"cases": []
+				}
+			}
+
+		sounds_json = {}
+
+		for track in self.tracklist:
+			sounds_json["music_disc." + track.id] = {"sounds": [{"name": self.meta.namespace + ":records/" + track.id, "stream": True}]}
+			custom_model_data["model"]["cases"].append({"when": f"music_disc_{track.id}","model": {"type": "model","model": f"{self.meta.namespace + ":item/music_disc_" + track.id}"}})
 
 
 	def build_pack(self):
