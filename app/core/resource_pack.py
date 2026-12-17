@@ -69,7 +69,7 @@ class ResourcePack:
 
 		sounds_json = {}
 
-		item_json_list: list = []
+		item_json_list = []
 
 		for track in self.tracklist:
 			sounds_json["music_disc." + track.id] = {"sounds": [{"name": self.meta.namespace + ":records/" + track.id, "stream": True}]}

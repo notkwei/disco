@@ -33,8 +33,8 @@ def _(path: Path, data: dict): # handle standard writes, if the path is the firs
         json.dump(data, f, indent=4)
 
 @write_json.register # handle special cases, if the first (and only) argument is a
-def _(data: list):
-    return f"Processing string: {data.upper()}"
+def _(writes: list): # comes in as a list of lists of file path and JSON pairs
+    pass
 
 def build_folder_structure(structure: list):
     for i in structure:
